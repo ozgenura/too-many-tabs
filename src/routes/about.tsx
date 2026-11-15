@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { absoluteUrl } from "@/data/site-config";
 import { PageFrame } from "@/components/PageFrame";
 import { CopyEmail } from "@/components/CopyEmail";
@@ -125,6 +125,15 @@ function AboutPage() {
           <div className="mt-3">
             <CopyEmail />
           </div>
+          {/* The only place on the site that points at /work, and it is the
+              right one: by here someone has read who I am and is looking for
+              a way to get in touch. In the tab strip the same link read as a
+              pitch to everyone who had not asked for one. */}
+          <p className="mt-6 font-mono text-[11px] text-muted-foreground">
+            <Link to="/work" className="transition-colors hover:text-accent">
+              what I take on, if you are here for that →
+            </Link>
+          </p>
         </div>
       </div>
     </PageFrame>

@@ -30,6 +30,7 @@ export const Route = createFileRoute("/incognito")({
 const hidden = [
   { to: "/all-projects", name: "chrome://tabs", note: "every tab in the archive" },
   { to: "/draft", name: "untitled draft", note: "ideas that haven't earned a tab" },
+  { to: "/work", name: "work", note: "the two things I take on, when the work is the point" },
   { to: "/press-kit", name: "press-kit", note: "for when someone asks" },
   // err_too_many_tabs is deliberately absent. It already has two ways in — the
   // struck-through "a tab I swear I closed" in closed tabs, and the footer's
