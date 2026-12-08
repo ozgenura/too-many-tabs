@@ -11,6 +11,8 @@ import coProphecy from "@/assets/projects/co-prophecy.jpg";
 import cbpOverview from "@/assets/projects/cbp-overview.jpg";
 import cbpRadar from "@/assets/projects/cbp-radar.jpg";
 import cbpSim from "@/assets/projects/cbp-sim.jpg";
+import morkOverview from "@/assets/projects/mork-overview.jpg";
+import morkCampaigns from "@/assets/projects/mork-campaigns.jpg";
 
 /**
  * Progress, and only progress. Placement is `featured` — a project is not
@@ -183,6 +185,11 @@ export const projects: Project[] = [
       "The thresholds had to be derived, not chosen — a traffic light with invented cutoffs is decoration",
       "Power BI was the plan and Excel was the deadline; the analysis had to survive the downgrade, which meant the numbers had to be right before the tool was chosen",
     ],
+    // Off the homepage, not out of the archive. CreditBoard.pbip tells the
+    // same story with the report attached, and the two of them side by side
+    // spent two of four homepage slots on one piece of work. The `related`
+    // link below is the way in.
+    featured: false,
     related: {
       slug: "creditboard-pbip",
       note: "the report that missed this deadline became its own tab",
@@ -313,6 +320,39 @@ export const projects: Project[] = [
       slug: "creditboard",
       note: "this started as the half of CreditBoard that missed the deadline",
     },
+  },
+  {
+    slug: "mork",
+    tabNumber: 7,
+    openedAt: "2026-09",
+    name: "Mørk",
+    blurb:
+      "A coffee chain that does not exist, down to 1.7 million receipt lines. The data is generated so the same week can be run twice, once with the campaign and once without — which is the only honest way to find out what a campaign earned.",
+    status: "shipped",
+    stack: ["python", "power bi (pbip)", "dax", "fabric", "eventstream"],
+    // No live link on purpose. It was published to the web from a workspace on
+    // Fabric trial capacity; when the trial ended the capacity went, and the
+    // embed with it. Tab #6 survives the same expiry because it is plain Power
+    // BI on shared capacity. The screenshots carry this one until it is
+    // republished somewhere that does not expire.
+    screenshots: [
+      { url: morkOverview, label: "overview.png" },
+      { url: morkCampaigns, label: "campaigns.png" },
+    ],
+    story:
+      "Mørk is a coffee chain with eleven stores across seven cities, fifteen things on the menu and about 1.7 million receipt lines since January 2024. None of it happened. A demand model writes every line: store profiles, hour of the day, season, real Istanbul weather pulled from Open-Meteo, Ramadan and the bayrams, the price rises, the week the app launched.\n\nGenerating it was not a way around finding a dataset. It is the only way to get the number I was after. Ask what a campaign earned and the honest answer is that nobody knows, because the week it ran happened once. So the baseline here is the same eleven stores on the same days in the same weather, simulated with the same random seeds and the campaigns switched off. Two versions of one week, differing in exactly one thing.\n\nThat made it possible to mark the method I would otherwise have used. Comparing against the previous four weeks adjusted for season — the thing everyone reaches for — reported Winter Warmers at minus 54%. It made plus 18%. Seventy-two points out, and pointing the wrong way, about a campaign that worked.\n\nThe page I would open first is Campaigns, set to Iced Week 2026. Units up 47%. Revenue down 26.5%. ₺1,155,985 given away in discount, against which incremental margin fell ₺747,823 — sixty-five kuruş lost for every lira discounted. The campaign did exactly what it was designed to do, and that is why it lost money. The chart next to it says where: hot drinks down across the board as people moved onto the cheap cold ones, iced latte itself ₺159K under its own baseline because it sold far more cups at half price, and food up — ₺83K of it sandwiches, bought by the extra traffic on its way out.\n\nCustomers holds the part I did not expect. Someone whose first receipt carried a discount leaves sooner. Twelve months on, 20% of the customers who arrived on their own are still buying, against 13% of the ones a campaign brought in. The cheapest customers to acquire are the least likely to stay.",
+    solved: [
+      "A counterfactual that can be checked rather than argued: same stores, same days, same weather, same random seeds, campaigns off — so what would have happened is a column, not an opinion",
+      "Ten campaigns scored on one honest number, incremental gross margin per lira of discount, with cannibalization and halo both inside it",
+      "1.7 million receipt lines produced end to end by four build scripts, from a demand model that knows about weather, Ramadan and the week the app launched",
+    ],
+    learned: [
+      "The method I would have reached for first is the one this caught out: previous four weeks adjusted for season called a +18% campaign a −54% disaster, which is why the baseline is simulated instead of inferred",
+      "A campaign can succeed on the metric it was bought for and still destroy margin — Iced Week moved 47% more units and gave back ₺747,823, and the two numbers belong on the same screen",
+      "Discounts buy the wrong customers: a year on, 13% of the campaign-acquired are still buying against 20% of the ones who came by themselves",
+      "Twenty-two checks run before the report does, and some exist only to test the claims written in the subtitles — a sentence under a chart is a number too, and it can go stale on its own",
+    ],
+    featured: true,
   },
 ];
 
