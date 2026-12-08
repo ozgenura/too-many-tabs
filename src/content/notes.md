@@ -2,6 +2,39 @@
 
 ---
 
+## 2026-11-16 — an assistant that cannot see the screen
+
+Started building a desktop assistant. The character is borrowed from somewhere
+else I write; the first real decision was about what it is allowed to perceive.
+Window titles, process names, whether I have been idle. Not the screen, ever.
+An assistant you have to think about trusting is not one.
+
+The second decision was a read-only pass over everything I have made. The
+projects are living in seven places. Downloads holds 391 files and is the only
+copy of some of them, including a font built out of my own handwriting. The
+same project turns up under three different names.
+
+I set out to build something that reminds me of things. The first job turns out
+to be an inventory.
+
+---
+
+## 2026-10-20 — an account with no call to action
+
+An Instagram project: one observation per post, in Turkish, set in a font made
+out of my own handwriting.
+
+The rules document says no call to action. Ever. No “save this”, no question at
+the end, no hashtag strategy. No advice voice either: if a sentence is trying
+to correct the reader, or sits too close to something already circulating, it
+does not get used.
+
+There is a repetition guard I did not expect to need. One opening pattern at
+most once a fortnight, and never the same opener twice in a row. A voice starts
+repeating itself long before it runs out of things to say.
+
+---
+
 ## 2026-09-08 — the first thing it said
 
 Started at midnight, finished at half past one. An hour and twenty-five minutes
